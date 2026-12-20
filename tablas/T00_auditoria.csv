@@ -1,0 +1,4 @@
+etapa,filas,columnas,nulos_totales,duplicados_id,memoria_mb
+inicial,792348,36,239725,0,557.7
+tras duplicados y reglas,709537,38,219458,0,505.8
+final,709537,54,16655,0,122.7

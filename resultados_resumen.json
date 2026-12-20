@@ -1,0 +1,519 @@
+{
+  "config": {
+    "RUTA_PARQUET": "/content/data_Accidente.parquet",
+    "RUTA_DRIVE": "/content/drive/MyDrive/maestria/trabajos/estad*stica/base/data_Accidente.parquet",
+    "DIR_SALIDA": "/content/resultados",
+    "ESTADO": "CA",
+    "ANIO_INICIO": 2021,
+    "ANIO_FIN": 2023,
+    "UMBRAL_VISIB_MI": 2.0,
+    "SEMILLA": 42,
+    "N_PERMUTACIONES": 5000,
+    "N_MUESTRA_PERM": 100000,
+    "N_MAX_MODELO": 200000,
+    "TEST_SIZE": 0.3
+  },
+  "ingesta": {
+    "total_dataset": 7728394,
+    "filas_filtradas": 792348
+  },
+  "limpieza": {
+    "duplicados_id": 0,
+    "duplicados_parciales": 82811,
+    "reglas_negocio": {
+      "gravedad fuera de 1–4": 0,
+      "sin fecha de inicio": 0,
+      "fin anterior al inicio": 0,
+      "humedad fuera de 0–100 %": 0,
+      "visibilidad negativa": 0,
+      "viento negativo o > 150 mph": 4,
+      "temperatura fuera de -40–130 °F": 3,
+      "presión fuera de 25–32 inHg": 6414
+    }
+  },
+  "imputacion": {
+    "descripcion": 0.0,
+    "ciudad": 0.0,
+    "codigo_postal": 0.03,
+    "temperatura_f": 2.59,
+    "sensacion_f": 3.4,
+    "humedad_pct": 2.7,
+    "presion_in": 3.13,
+    "visibilidad_mi": 2.36,
+    "dir_viento": 3.0,
+    "viento_mph": 3.0,
+    "precipitacion_in": 8.2,
+    "condicion_clima": 2.35,
+    "dia_noche": 0.15
+  },
+  "outliers": {
+    "outliers_IQR": {
+      "temperatura_f": 8793,
+      "sensacion_f": 11887,
+      "humedad_pct": 0,
+      "presion_in": 49614,
+      "visibilidad_mi": 150362,
+      "viento_mph": 16254,
+      "precipitacion_in": 31471,
+      "distancia_mi": 70034
+    },
+    "outliers_|Z|>3": {
+      "temperatura_f": 1391,
+      "sensacion_f": 1970,
+      "humedad_pct": 0,
+      "presion_in": 21694,
+      "visibilidad_mi": 17181,
+      "viento_mph": 7061,
+      "precipitacion_in": 8195,
+      "distancia_mi": 14549
+    }
+  },
+  "auditoria": [
+    {
+      "etapa": "inicial",
+      "filas": 792348,
+      "columnas": 36,
+      "nulos_totales": 239725,
+      "duplicados_id": 0,
+      "memoria_mb": 557.7
+    },
+    {
+      "etapa": "tras duplicados y reglas",
+      "filas": 709537,
+      "columnas": 38,
+      "nulos_totales": 219458,
+      "duplicados_id": 0,
+      "memoria_mb": 505.8
+    },
+    {
+      "etapa": "final",
+      "filas": 709537,
+      "columnas": 54,
+      "nulos_totales": 16655,
+      "duplicados_id": 0,
+      "memoria_mb": 122.7
+    }
+  ],
+  "descriptivos": {
+    "n_final": 709537,
+    "gravedad_frecuencias": {
+      "1": 4465,
+      "2": 665862,
+      "3": 34686,
+      "4": 4524
+    },
+    "gravedad_pct": {
+      "1": 0.63,
+      "2": 93.84,
+      "3": 4.89,
+      "4": 0.64
+    },
+    "pct_severidad_alta": 5.53,
+    "pct_lluvia": 5.86,
+    "pct_baja_visib": 2.32,
+    "pct_nocturno": 33.87,
+    "tabla": {
+      "temperatura_f": {
+        "media": 63.251,
+        "mediana": 62.0,
+        "de": 14.0895,
+        "IQR": 18.0,
+        "asimetria": 0.3252,
+        "curtosis": 2.8016,
+        "shapiro_W": 0.9879,
+        "shapiro_p": 0.0
+      },
+      "sensacion_f": {
+        "media": 62.9406,
+        "mediana": 62.0,
+        "de": 14.588,
+        "IQR": 18.0,
+        "asimetria": 0.1867,
+        "curtosis": 2.8509,
+        "shapiro_W": 0.9922,
+        "shapiro_p": 0.0
+      },
+      "humedad_pct": {
+        "media": 58.207,
+        "mediana": 60.0,
+        "de": 24.5098,
+        "IQR": 40.0,
+        "asimetria": -0.2142,
+        "curtosis": 1.9995,
+        "shapiro_W": 0.9645,
+        "shapiro_p": 0.0
+      },
+      "presion_in": {
+        "media": 29.5326,
+        "mediana": 29.78,
+        "de": 0.7137,
+        "IQR": 0.55,
+        "asimetria": -2.51,
+        "curtosis": 10.2735,
+        "shapiro_W": 0.7191,
+        "shapiro_p": 0.0
+      },
+      "visibilidad_mi": {
+        "media": 9.059,
+        "mediana": 10.0,
+        "de": 2.2064,
+        "IQR": 0.0,
+        "asimetria": -2.478,
+        "curtosis": 8.1771,
+        "shapiro_W": 0.5037,
+        "shapiro_p": 0.0
+      },
+      "viento_mph": {
+        "media": 6.2617,
+        "mediana": 6.0,
+        "de": 5.1963,
+        "IQR": 6.0,
+        "asimetria": 0.7145,
+        "curtosis": 3.197,
+        "shapiro_W": 0.9212,
+        "shapiro_p": 0.0
+      },
+      "precipitacion_in": {
+        "media": 0.0022,
+        "mediana": 0.0,
+        "de": 0.0124,
+        "IQR": 0.0,
+        "asimetria": 6.663,
+        "curtosis": 48.5853,
+        "shapiro_W": 0.1718,
+        "shapiro_p": 0.0
+      },
+      "distancia_mi": {
+        "media": 0.848,
+        "mediana": 0.251,
+        "de": 1.4655,
+        "IQR": 0.924,
+        "asimetria": 3.0287,
+        "curtosis": 13.2115,
+        "shapiro_W": 0.6058,
+        "shapiro_p": 0.0
+      },
+      "duracion_min": {
+        "media": 126.8873,
+        "mediana": 98.65,
+        "de": 134.5415,
+        "IQR": 78.8833,
+        "asimetria": 4.3912,
+        "curtosis": 31.3302,
+        "shapiro_W": 0.6284,
+        "shapiro_p": 0.0
+      }
+    }
+  },
+  "vif": {
+    "temperatura_f": 207.72,
+    "sensacion_f": 204.92,
+    "humedad_pct": 2.19,
+    "presion_in": 1.1,
+    "visibilidad_mi": 1.36,
+    "viento_mph": 1.2,
+    "precipitacion_in": 1.21
+  },
+  "no_parametricas": {
+    "kruskal_H": 201.16251568624097,
+    "kruskal_p": 1.073381234694716e-40,
+    "mann_whitney_p": {
+      "Lluvia / precipitación": 0.1006007724719174,
+      "Visibilidad < 2 mi": 0.9999999994251387,
+      "Horario nocturno": 0.0218540915499501
+    }
+  },
+  "contingencia": [
+    {
+      "factor": "Lluvia / precipitación",
+      "n_con": 41555,
+      "n_sin": 667982,
+      "%alta_con": 5.10408,
+      "%alta_sin": 5.5524,
+      "dif_pp": -0.44832,
+      "chi2": 15.06081,
+      "gl": 1,
+      "p_chi2": 0.0001,
+      "V_Cramer": 0.00461,
+      "OR": 0.91491,
+      "OR_IC95": "0.875–0.957",
+      "RR": 0.91926,
+      "RR_IC95": "0.881–0.959",
+      "chi2_4niveles": 272.62657,
+      "p_4niveles": 0.0,
+      "V_4niveles": 0.0196
+    },
+    {
+      "factor": "Visibilidad < 2 mi",
+      "n_con": 16457,
+      "n_sin": 693080,
+      "%alta_con": 4.00438,
+      "%alta_sin": 5.56227,
+      "dif_pp": -1.5579,
+      "chi2": 74.73145,
+      "gl": 1,
+      "p_chi2": 0.0,
+      "V_Cramer": 0.01026,
+      "OR": 0.70823,
+      "OR_IC95": "0.655–0.766",
+      "RR": 0.71992,
+      "RR_IC95": "0.668–0.776",
+      "chi2_4niveles": 155.42154,
+      "p_4niveles": 0.0,
+      "V_4niveles": 0.0148
+    },
+    {
+      "factor": "Horario nocturno",
+      "n_con": 240288,
+      "n_sin": 469249,
+      "%alta_con": 5.52712,
+      "%alta_sin": 5.52564,
+      "dif_pp": 0.00148,
+      "chi2": 0.00067,
+      "gl": 1,
+      "p_chi2": 0.9794,
+      "V_Cramer": 3e-05,
+      "OR": 1.00028,
+      "OR_IC95": "0.979–1.022",
+      "RR": 1.00027,
+      "RR_IC95": "0.980–1.021",
+      "chi2_4niveles": 41.81501,
+      "p_4niveles": 0.0,
+      "V_4niveles": 0.00768
+    },
+    {
+      "factor": "Al menos una condición adversa",
+      "n_con": 268843,
+      "n_sin": 440694,
+      "%alta_con": 5.4039,
+      "%alta_sin": 5.60071,
+      "dif_pp": -0.19681,
+      "chi2": 12.38911,
+      "gl": 1,
+      "p_chi2": 0.00043,
+      "V_Cramer": 0.00418,
+      "OR": 0.96285,
+      "OR_IC95": "0.943–0.983",
+      "RR": 0.96486,
+      "RR_IC95": "0.946–0.984",
+      "chi2_4niveles": 134.00751,
+      "p_4niveles": 0.0,
+      "V_4niveles": 0.01374
+    }
+  ],
+  "permutacion": [
+    {
+      "factor": "Lluvia / precipitación",
+      "dif_obs_pp": -0.2665089964866638,
+      "p_perm_unilateral": 0.79764,
+      "p_perm_bilateral": 0.392322,
+      "IC95_nula_pp": "-0.607 a 0.611",
+      "p_Holm": 1.0,
+      "p_chi2_Holm": 0.000312
+    },
+    {
+      "factor": "Visibilidad < 2 mi",
+      "dif_obs_pp": -1.3182350397109985,
+      "p_perm_unilateral": 0.998,
+      "p_perm_bilateral": 0.004799,
+      "IC95_nula_pp": "-0.915 a 0.919",
+      "p_Holm": 1.0,
+      "p_chi2_Holm": 0.0
+    },
+    {
+      "factor": "Horario nocturno",
+      "dif_obs_pp": -0.0354049988090992,
+      "p_perm_unilateral": 0.603479,
+      "p_perm_bilateral": 0.809238,
+      "IC95_nula_pp": "-0.290 a 0.295",
+      "p_Holm": 1.0,
+      "p_chi2_Holm": 0.979404
+    },
+    {
+      "factor": "Al menos una condición adversa",
+      "dif_obs_pp": -0.1954440027475357,
+      "p_perm_unilateral": 0.89762,
+      "p_perm_bilateral": 0.189162,
+      "IC95_nula_pp": "-0.297 a 0.297",
+      "p_Holm": 1.0,
+      "p_chi2_Holm": 0.000864
+    }
+  ],
+  "n_muestra_perm": 100000,
+  "logit": {
+    "pseudo_r2": 0.042791897061343565,
+    "aic": 57052.52840053224,
+    "n": 140000,
+    "variables_excluidas": {
+      "rotonda": "muy poco frecuente (8 casos)",
+      "bucle_giro": "constante",
+      "dia_semana_5": "colineal"
+    },
+    "or_clave": {
+      "temperatura_f": {
+        "OR": 1.0122,
+        "IC95_inf": 1.0097,
+        "IC95_sup": 1.0147,
+        "p": 0.0
+      },
+      "humedad_pct": {
+        "OR": 1.004,
+        "IC95_inf": 1.0025,
+        "IC95_sup": 1.0055,
+        "p": 0.0
+      },
+      "presion_in": {
+        "OR": 1.1826,
+        "IC95_inf": 1.136,
+        "IC95_sup": 1.2312,
+        "p": 0.0
+      },
+      "visibilidad_mi": {
+        "OR": 1.0382,
+        "IC95_inf": 1.0228,
+        "IC95_sup": 1.0538,
+        "p": 0.0
+      },
+      "viento_mph": {
+        "OR": 1.0007,
+        "IC95_inf": 0.9955,
+        "IC95_sup": 1.0058,
+        "p": 0.8007
+      },
+      "precipitacion_in": {
+        "OR": 227.7277,
+        "IC95_inf": 17.09,
+        "IC95_sup": 3034.5145,
+        "p": 0.0
+      },
+      "hora_sin": {
+        "OR": 1.1869,
+        "IC95_inf": 1.145,
+        "IC95_sup": 1.2303,
+        "p": 0.0
+      },
+      "hora_cos": {
+        "OR": 1.1783,
+        "IC95_inf": 1.1026,
+        "IC95_sup": 1.2592,
+        "p": 0.0
+      },
+      "lluvia": {
+        "OR": 1.0523,
+        "IC95_inf": 0.9021,
+        "IC95_sup": 1.2276,
+        "p": 0.5164
+      },
+      "baja_visibilidad": {
+        "OR": 0.9362,
+        "IC95_inf": 0.7595,
+        "IC95_sup": 1.1541,
+        "p": 0.5369
+      },
+      "nocturno": {
+        "OR": 0.8656,
+        "IC95_inf": 0.7912,
+        "IC95_sup": 0.9469,
+        "p": 0.0016
+      }
+    }
+  },
+  "modelos_binario": [
+    {
+      "modelo": "Regresión logística",
+      "exactitud": 0.5492,
+      "exactitud_balanceada": 0.6195,
+      "F1_alta": 0.1453,
+      "F1_macro": 0.4196,
+      "F1_ponderado": 0.6637,
+      "ROC_AUC": 0.6642,
+      "seg": 7.6686
+    },
+    {
+      "modelo": "Árbol de decisión",
+      "exactitud": 0.5316,
+      "exactitud_balanceada": 0.6244,
+      "F1_alta": 0.1458,
+      "F1_macro": 0.4116,
+      "F1_ponderado": 0.6482,
+      "ROC_AUC": 0.6646,
+      "seg": 3.4533
+    },
+    {
+      "modelo": "Random Forest",
+      "exactitud": 0.6884,
+      "exactitud_balanceada": 0.6482,
+      "F1_alta": 0.1752,
+      "F1_macro": 0.4916,
+      "F1_ponderado": 0.7732,
+      "ROC_AUC": 0.7165,
+      "seg": 47.0854
+    }
+  ],
+  "validacion_cruzada": [
+    {
+      "index": "Regresión logística",
+      "f1_macro_media": 0.4179,
+      "f1_alta_media": 0.1451,
+      "roc_auc_media": 0.6511,
+      "f1_macro_de": 0.0036,
+      "f1_alta_de": 0.0045,
+      "roc_auc_de": 0.0108
+    },
+    {
+      "index": "Árbol de decisión",
+      "f1_macro_media": 0.423,
+      "f1_alta_media": 0.1452,
+      "roc_auc_media": 0.6513,
+      "f1_macro_de": 0.021,
+      "f1_alta_de": 0.0048,
+      "roc_auc_de": 0.01
+    },
+    {
+      "index": "Random Forest",
+      "f1_macro_media": 0.5069,
+      "f1_alta_media": 0.1713,
+      "roc_auc_media": 0.693,
+      "f1_macro_de": 0.0054,
+      "f1_alta_de": 0.008,
+      "roc_auc_de": 0.0099
+    }
+  ],
+  "modelos_multinomial": [
+    {
+      "modelo": "Logística multinomial",
+      "exactitud": 0.3207,
+      "exactitud_balanceada": 0.5292,
+      "F1_macro": 0.1706,
+      "F1_ponderado": 0.4413,
+      "F1_nivel1": 0.0528,
+      "F1_nivel2": 0.4621,
+      "F1_nivel3": 0.141,
+      "F1_nivel4": 0.0266
+    },
+    {
+      "modelo": "Random Forest (4 clases)",
+      "exactitud": 0.5909,
+      "exactitud_balanceada": 0.5798,
+      "F1_macro": 0.2953,
+      "F1_ponderado": 0.6999,
+      "F1_nivel1": 0.0722,
+      "F1_nivel2": 0.735,
+      "F1_nivel3": 0.1624,
+      "F1_nivel4": 0.2117
+    }
+  ],
+  "importancia_top10": {
+    "anio": 0.01928,
+    "temperatura_f": 0.00487,
+    "presion_in": 0.00325,
+    "hora_sin": 0.00188,
+    "dia_semana": 0.00094,
+    "stop": 0.00093,
+    "ferrocarril": 0.00086,
+    "interseccion": 0.00077,
+    "estacion": 0.00034,
+    "fin_semana": 0.00026
+  },
+  "mejor_modelo_binario": "Random Forest"
+}

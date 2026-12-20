@@ -47,7 +47,7 @@ Kruskal–Wallis (gravedad según clima): H = 201,2, p < 0,001.
 | Árbol de decisión | 0,532 | 0,624 | 0,146 | 0,412 | 0,665 |
 | Random Forest | 0,688 | 0,648 | 0,175 | 0,492 | 0,717 |
 
-Validación cruzada (5 pliegues, F1 macro media ± DE): Regresión logística: 0,418 ± 0,004; Árbol de decisión: 0,423 ± 0,021; Random Forest: 0,507 ± 0,005.
+Validación cruzada (5 pliegues, F1 macro media ± DE): Regresión logística: 0,413 ± 0,003; Árbol de decisión: 0,395 ± 0,003; Random Forest: 0,500 ± 0,004.
 
 ### Tabla 5. Modelos multinomiales (gravedad 1–4)
 

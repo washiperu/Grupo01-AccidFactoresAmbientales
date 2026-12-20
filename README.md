@@ -1,19 +1,24 @@
 # Factores ambientales y severidad de accidentes de tránsito
+## Grupo 1:
+**Washington Huallpamaita Quispe.**
+**Eduardo Periche Yarlequé.**
 
 Proyecto del curso **Programación, estadística y analítica de datos** (Maestría en IA y Ciencia de Datos, UNAC) · Tema 6 · Grupo 1.
 
 ## Objetivo
-Evaluar el impacto de las condiciones climáticas y viales sobre la gravedad de los accidentes de tránsito en **CA**, entre **2021 y 2023**, con el dataset *US Accidents (2016–2023)* de [Kaggle](https://www.kaggle.com/datasets/sobhanmoosavi/us-accidents).
+Evaluar el impacto de las condiciones climáticas y viales sobre la gravedad de los accidentes de tránsito en **CA**, entre **2021 y 2023**, con el dataset *US Accidents (2016–2023)* de [Kaggle].
 
 ## Estructura del repositorio
 ```
-├── notebook/Accidentes_Severidad_Clima.ipynb   # cuaderno ejecutable en Google Colab
-├── diccionario_datos.md / .csv                 # descripción de las 46 columnas y variables derivadas
-├── html/                                       # gráficos interactivos y dashboards (Plotly, Bokeh)
-├── figuras/                                    # figuras científicas PNG 300 DPI y PDF
-├── tablas/                                     # tablas de resultados en CSV
-├── resultados_resumen.json                     # todos los números de la ejecución
-├── resultados_para_articulo.md                 # tablas de resultados para el artículo IMRyD
+├── Documentos/Articulo_FA_severidad_accidentes_v1   # documento del articulo en formato doc.
+├── Documentos/PPT_FA_severidad_accidentes_v1        # documento PPT del artículo .
+├── Documentos/Accidentes_Severidad_Clima.ipynb      # cuaderno ejecutable en Google Colab
+├── diccionario_datos.md / .csv                      # descripción de las 46 columnas y variables derivadas
+├── html/                                            # gráficos interactivos y dashboards (Plotly, Bokeh)
+├── figuras/                                         # figuras científicas PNG 300 DPI y PDF
+├── tablas/                                          # tablas de resultados en CSV
+├── resultados_resumen.json                          # todos los números de la ejecución
+├── resultados_para_articulo.md                      # tablas de resultados para el artículo IMRyD
 └── requirements.txt
 ```
 > El archivo de datos (≈ 3 GB) no se sube al repositorio: se descarga de Kaggle y se convierte a Parquet (ver cuaderno).

@@ -1,7 +1,7 @@
 # Factores ambientales y severidad de accidentes de tránsito
 ## Grupo 1:
-**Washington Huallpamaita Quispe.**
-**Eduardo Periche Yarlequé.**
+- **Washington Huallpamaita Quispe.**
+- **Eduardo Periche Yarlequé.**
 
 Proyecto del curso **Programación, estadística y analítica de datos** (Maestría en IA y Ciencia de Datos, UNAC) · Tema 6 · Grupo 1.
 
